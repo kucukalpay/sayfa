@@ -2027,13 +2027,16 @@
   }
   .showreel-lightbox-close:hover { background: rgba(0, 0, 0, 0.9); }
 
+  /* At least one screen tall, taller when the list needs it: the list is in
+     the normal flow under the name, and the bottom padding leaves room for
+     WORKS, which rests 240-288px above the hero's bottom edge (.mag-dock). */
   .hero {
     position: relative;
     z-index: 2;
-    height: 100vh;
-    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
     width: 100%;
-    padding: 24px;
+    padding: 228px 24px 320px;
     box-sizing: border-box;
   }
 
@@ -2041,63 +2044,72 @@
      .hero-nav, and the old one is redundant on the cards section too. */
   nav:not(.hero-nav) { display: none; }
 
-  /* The map as a list: down the left edge, centred in the space between the
-     name and intro above and DRONE below. Each link opens its node's card
-     (see heroLanding()). */
+  /* The home list, in three tiers: Professional, Amateur (Electronics and
+     Music) and Artistic. Each link opens its node's card (heroLanding()). */
   .hero-nav {
-    position: absolute;
-    top: 220px;
-    bottom: 64px;
-    left: 24px;
-    right: auto;
+    position: static;
     display: flex;
     flex-direction: column;
-    justify-content: safe center;
     align-items: flex-start;
+    gap: 26px;
     padding: 0;
     background: transparent;
     border: 0;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    font-size: clamp(0.7rem, 1.2vw, 0.9rem);
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
+    font-size: clamp(0.7rem, 1.1vw, 0.85rem);
     z-index: 3;
   }
+  .nav-group { display: flex; flex-direction: column; align-items: flex-start; }
+  /* Tier name in copper, with what the tier means beside it in plain text. */
+  .nav-tier {
+    margin: 0 0 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78em;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .nav-tier-note {
+    margin-left: 10px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--ink-dim);
+  }
+  /* Electronics / Music: a sub-heading with its items indented under it. */
+  .nav-sub {
+    margin: 8px 0 2px;
+    font-size: 0.82em;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .nav-indent { display: flex; flex-direction: column; align-items: flex-start; padding-left: 14px; border-left: 1px solid rgba(255,255,255,0.12); }
+  .nav-item { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; padding: 4px 0; }
+  .nav-sep { color: var(--ink-dim); }
   .hero-nav a {
     color: rgba(255,255,255,0.95);
     text-decoration: none;
-    padding: 7px 0;
-    opacity: 0.75;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.8;
     transition: opacity 200ms;
   }
   .hero-nav a:focus-visible { opacity: 1; outline: 1px dashed var(--accent-2); outline-offset: 2px; }
   @media (hover: hover) { .hero-nav a:hover { opacity: 1; } }
-  /* Eleven rows need tighter spacing on short screens. */
-  @media (max-height: 650px) { .hero-nav a { padding: 3px 0; } }
-  /* What each item is, for someone who has never heard of ANG or ANE.
-     Beside the label on wide screens, under it on narrow ones, and left
-     out where a narrow screen is too short for the extra line. */
+  .nav-contact { margin-top: -6px; }
+  /* A short note on each item: beside it on wide screens, under it on
+     narrow ones. */
   .nav-hint {
-    display: block;
-    margin-top: 2px;
-    font-size: 0.85em;
-    letter-spacing: 0.04em;
-    text-transform: none;
-    color: rgba(255,255,255,0.65);
-  }
-  @media (min-width: 1000px) {
-    .nav-hint { display: inline; margin: 0 0 0 14px; }
+    font-size: 0.9em;
+    letter-spacing: 0.03em;
+    color: rgba(255,255,255,0.6);
   }
   @media (max-width: 999px) {
-    .hero-nav a { padding: 4px 0; }
-  }
-  @media (max-width: 999px) and (max-height: 739px) {
-    .nav-hint { display: none; }
-    .hero-nav a { padding: 7px 0; }
-  }
-  @media (max-width: 999px) and (max-height: 650px) {
-    .hero-nav a { padding: 3px 0; }
+    .nav-hint { flex-basis: 100%; margin-top: 1px; }
+    .nav-tier-note { display: block; margin: 3px 0 0; }
   }
 
   /* Who this is and what the site holds, on the left just above the list:
@@ -2234,38 +2246,24 @@
 
 
   @media (max-width: 640px) {
-    .hero-nav { top: 190px; bottom: 52px; left: 16px; font-size: 0.7rem; }
+    .hero { padding: 196px 16px 150px; }
+    .hero-nav { font-size: 0.72rem; gap: 22px; }
     .hero-controls { bottom: 16px; }
     .hero-controls-left { left: 16px; }
     .hero-controls-right { right: 16px; }
     .hero-center { top: 110px; left: 16px; max-width: none; }
   }
-  /* Very short phones: the intro gives its lines back to the list. */
-  @media (max-width: 640px) and (max-height: 520px) {
-    .hero-intro { display: none; }
-    .hero-nav { top: 150px; }
-  }
-  /* On phones the list is wide enough to reach WORKS, so WORKS rests lower,
-     below it. */
+  /* On phones WORKS rests lower, near the hero's bottom edge, under the list. */
   @media (max-width: 640px), (orientation: landscape) and (max-height: 500px) {
     .mag-dock { margin: -120px 0 72px; }
   }
-  /* Phones on their side: too short for one column, so the list splits in
-     two, with Entropy moved up beside the name to make room. */
+  /* Phones on their side: the name and Entropy share the top row and the
+     list starts right under them. */
   @media (orientation: landscape) and (max-height: 500px) {
-    .hero-nav {
-      top: 48px;
-      bottom: auto;
-      display: grid;
-      grid-auto-flow: column;
-      grid-template-rows: repeat(6, auto);
-      column-gap: 20px;
-      justify-content: start;
-      letter-spacing: 0.12em;
-    }
+    .hero { padding-top: 60px; padding-bottom: 150px; }
     .hero-center { top: 24px; }
     .entropy-hud { top: 24px; left: 132px; right: auto; }
-    .hero-intro, .nav-hint { display: none; }
+    .hero-intro { display: none; }
   }
 </style>
 </head>
@@ -2292,18 +2290,32 @@
 <main id="main">
 <section class="hero" id="hero" aria-label="Welcome">
   <nav class="hero-nav" id="heroNav" aria-label="Sections">
-    <a href="#procedural">Procedural<span class="nav-hint">generative scenes and FX rigs</span></a>
-    <a href="#three-d">3D<span class="nav-hint">showreel and scenes</span></a>
-    <a href="#synths">ANG<span class="nav-hint">my hand-built noise synth</span></a>
-    <a href="#tracks">Tracks<span class="nav-hint">ambient hardware jams</span></a>
-    <a href="#stray-voltage">Personal Projects<span class="nav-hint">DIY hardware builds</span></a>
-    <a href="#ane">ANE<span class="nav-hint">play the noise synth in your browser</span></a>
-    <a href="#loops">Loops &amp; Beats<span class="nav-hint">loops to download</span></a>
-    <a href="#music">Sample Library<span class="nav-hint">one-shot samples to download</span></a>
-    <a href="#pedals">Pedals<span class="nav-hint">effect pedals for the synth</span></a>
-    <a href="#photography">Photo<span class="nav-hint">film and walks</span></a>
-    <a href="#contact">Contact<span class="nav-hint">get in touch</span></a>
-  </nav>
+    <section class="nav-group" aria-labelledby="tierPro">
+      <h2 class="nav-tier" id="tierPro">Professional</h2>
+      <div class="nav-item"><a href="#three-d">3D</a><span class="nav-hint">16 years in advertising as a generalist</span></div>
+      <div class="nav-item"><a href="#procedural">Procedural</a><span class="nav-hint">10 years building procedural setups and tools at UPP, sometimes behind the scenes as a math, physics and quaternion advisor</span></div>
+    </section>
+    <section class="nav-group" aria-labelledby="tierAm">
+      <h2 class="nav-tier" id="tierAm">Amateur<span class="nav-tier-note">might be built on order some day</span></h2>
+      <h3 class="nav-sub">Electronics</h3>
+      <div class="nav-indent">
+        <div class="nav-item"><a href="#synths">ANG</a><span class="nav-sep" aria-hidden="true">·</span><a href="#ane">ANE</a><span class="nav-hint">a hand-built noise synth and its playable web twin</span></div>
+        <div class="nav-item"><a href="#pedals">Effect pedals</a><span class="nav-hint">simple to complex, analog and acoustic</span></div>
+        <div class="nav-item"><a href="#stray-voltage">Logic circuit devices</a></div>
+      </div>
+      <h3 class="nav-sub">Music</h3>
+      <div class="nav-indent">
+        <div class="nav-item"><a href="#tracks">Live jam recordings</a><span class="nav-hint">hybrid analog, digital and acoustic</span></div>
+        <div class="nav-item"><a href="#music">Samples</a><span class="nav-sep" aria-hidden="true">·</span><a href="#loops">Loops</a><span class="nav-hint">all free under Creative Commons</span></div>
+      </div>
+    </section>
+    <section class="nav-group" aria-labelledby="tierArt">
+      <h2 class="nav-tier" id="tierArt">Artistic<span class="nav-tier-note">vision and inner psyche, free under Creative Commons</span></h2>
+      <div class="nav-item"><a href="#tracks">Music tracks</a><span class="nav-hint">some poorly produced, chaotic music</span></div>
+      <div class="nav-item"><a href="#stray-voltage">Converters &amp; adaptors</a><span class="nav-hint">made out of need, only for myself</span></div>
+      <div class="nav-item"><a href="#photography">Photography</a><span class="nav-hint">from ancient times</span></div>
+    </section>
+    <div class="nav-item nav-contact"><a href="#contact">Contact</a></div>
   <div class="hero-center">
     <h1 class="hero-name">Alpay Küçük</h1>
     <p class="hero-intro">3D and procedural work, hand-built noise instruments, and the sound they make.</p>
