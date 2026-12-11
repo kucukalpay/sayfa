@@ -2071,12 +2071,6 @@
     text-transform: uppercase;
     color: var(--accent);
   }
-  .nav-tier-note {
-    margin-left: 10px;
-    letter-spacing: 0.04em;
-    text-transform: none;
-    color: var(--ink-dim);
-  }
   /* Electronics / Music: a sub-heading with its items indented under it. */
   .nav-sub {
     margin: 8px 0 2px;
@@ -2089,6 +2083,7 @@
   .nav-indent { display: flex; flex-direction: column; align-items: flex-start; padding-left: 14px; border-left: 1px solid rgba(255,255,255,0.12); }
   .nav-item { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; padding: 4px 0; }
   .nav-sep { color: var(--ink-dim); }
+  .pedals-note { margin: 18px 0 8px; font-size: 0.9rem; line-height: 1.5; color: var(--ink-dim); }
   .hero-nav a {
     color: rgba(255,255,255,0.95);
     text-decoration: none;
@@ -2102,15 +2097,6 @@
   .nav-contact { margin-top: -6px; }
   /* A short note on each item: beside it on wide screens, under it on
      narrow ones. */
-  .nav-hint {
-    font-size: 0.9em;
-    letter-spacing: 0.03em;
-    color: rgba(255,255,255,0.6);
-  }
-  @media (max-width: 999px) {
-    .nav-hint { flex-basis: 100%; margin-top: 1px; }
-    .nav-tier-note { display: block; margin: 3px 0 0; }
-  }
 
   /* Who this is and what the site holds, on the left just above the list:
      quiet, but readable on a first visit. Entropy sits opposite it. */
@@ -2291,29 +2277,29 @@
 <section class="hero" id="hero" aria-label="Welcome">
   <nav class="hero-nav" id="heroNav" aria-label="Sections">
     <section class="nav-group" aria-labelledby="tierPro">
-      <h2 class="nav-tier" id="tierPro">Professional</h2>
-      <div class="nav-item"><a href="#three-d">3D</a><span class="nav-hint">16 years in advertising as a generalist</span></div>
-      <div class="nav-item"><a href="#procedural">Procedural</a><span class="nav-hint">10 years building procedural setups and tools at UPP, sometimes behind the scenes as a math, physics and quaternion advisor</span></div>
+      <h2 class="nav-tier" id="tierPro">Work</h2>
+      <div class="nav-item"><a href="#three-d">3D</a></div>
+      <div class="nav-item"><a href="#procedural">Procedural</a></div>
     </section>
     <section class="nav-group" aria-labelledby="tierAm">
-      <h2 class="nav-tier" id="tierAm">Amateur<span class="nav-tier-note">might be built on order some day</span></h2>
+      <h2 class="nav-tier" id="tierAm">Workshop</h2>
       <h3 class="nav-sub">Electronics</h3>
       <div class="nav-indent">
-        <div class="nav-item"><a href="#synths">ANG</a><span class="nav-sep" aria-hidden="true">·</span><a href="#ane">ANE</a><span class="nav-hint">a hand-built noise synth and its playable web twin</span></div>
-        <div class="nav-item"><a href="#pedals">Effect pedals</a><span class="nav-hint">simple to complex, analog and acoustic</span></div>
+        <div class="nav-item"><a href="#synths">ANG</a><span class="nav-sep" aria-hidden="true">·</span><a href="#ane">ANE</a></div>
+        <div class="nav-item"><a href="#pedals">Effect pedals</a></div>
         <div class="nav-item"><a href="#stray-voltage">Logic circuit devices</a></div>
       </div>
       <h3 class="nav-sub">Music</h3>
       <div class="nav-indent">
-        <div class="nav-item"><a href="#tracks">Live jam recordings</a><span class="nav-hint">hybrid analog, digital and acoustic</span></div>
-        <div class="nav-item"><a href="#music">Samples</a><span class="nav-sep" aria-hidden="true">·</span><a href="#loops">Loops</a><span class="nav-hint">all free under Creative Commons</span></div>
+        <div class="nav-item"><a href="#tracks">Live jam recordings</a></div>
+        <div class="nav-item"><a href="#music">Samples</a><span class="nav-sep" aria-hidden="true">·</span><a href="#loops">Loops</a></div>
       </div>
     </section>
     <section class="nav-group" aria-labelledby="tierArt">
-      <h2 class="nav-tier" id="tierArt">Artistic<span class="nav-tier-note">vision and inner psyche, free under Creative Commons</span></h2>
-      <div class="nav-item"><a href="#tracks">Music tracks</a><span class="nav-hint">some poorly produced, chaotic music</span></div>
-      <div class="nav-item"><a href="#stray-voltage">Converters &amp; adaptors</a><span class="nav-hint">made out of need, only for myself</span></div>
-      <div class="nav-item"><a href="#photography">Photography</a><span class="nav-hint">from ancient times</span></div>
+      <h2 class="nav-tier" id="tierArt">Personal</h2>
+      <div class="nav-item"><a href="#tracks">Music tracks</a></div>
+      <div class="nav-item"><a href="#stray-voltage">Converters &amp; adaptors</a></div>
+      <div class="nav-item"><a href="#photography">Photography</a></div>
     </section>
     <div class="nav-item nav-contact"><a href="#contact">Contact</a></div>
   <div class="hero-center">
@@ -2517,7 +2503,7 @@
   <button class="modal-close" aria-label="Close">×</button>
   <div class="modal-content">
     <div class="section-head"><h2>3D</h2></div>
-    <p style="opacity: 0.75;">Current showreel, with earlier reels tucked underneath.</p>
+    <p style="opacity: 0.75;">Sixteen years in advertising as a generalist. The current showreel is here, with earlier reels tucked underneath.</p>
 
     <div class="subcard">
       <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin: 16px 0;">
@@ -2545,7 +2531,7 @@
   <button class="modal-close" aria-label="Close">×</button>
   <div class="modal-content">
     <div class="section-head"><h2>Procedural</h2></div>
-    <p style="opacity: 0.75;">Generative scenes, FX rigs, and asset systems.</p>
+    <p style="opacity: 0.75;">Ten years building procedural setups and tools at UPP, sometimes behind the scenes as a math, physics and quaternion advisor. Generative scenes, FX rigs and asset systems.</p>
 
     <div class="subcard">
       <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin: 16px 0;">
@@ -2676,6 +2662,7 @@
 
       </div>
 
+      <p class="pedals-note">Effect pedals, simple to complex, analog and acoustic. Play with these versions here.</p>
       <div class="pedals" id="pedalsRow">
         <div class="pedal" data-fx="fuzz">
           <button class="pedal-switch" type="button"><span class="led"></span><span class="name">Overdrive</span></button>
@@ -2717,6 +2704,7 @@
       <summary class="synth-subcard-head">
         <h3 class="synth-subcard-title"><span class="abbr">ANG</span> Annoying Noise Generator</h3>
         <p class="synth-subcard-desc">Annoying Noise Generator and some other devices for making noise and low fidelity effects. You can buy or order from my Etsy page. You can find the sounds and samples made by these devices streamable and downloadable in the “Music: Loops and Samples” section.</p>
+        <p class="synth-subcard-desc">Alongside them: logic circuit devices, and small converters and adaptors made out of need. They take too long to build by hand in any number, so those stay with me.</p>
       </summary>
       <div class="synth-subcard-body">
     <div class="synth-grid">
@@ -2813,7 +2801,7 @@
     <span class="tag">DIY instruments</span>
   </div>
   <p class="music-blurb">
-    Single-shot samples recorded out of my DIY instruments. Visit my <strong>Bandcamp</strong> page to listen and buy experimental music that I made with various instruments, devices and samples.
+    Single-shot samples recorded out of my DIY instruments, all free under Creative Commons. Visit my <strong>Bandcamp</strong> page to listen and buy experimental music that I made with various instruments, devices and samples.
   </p>
 
   <div class="subcard">
@@ -2851,7 +2839,7 @@
     <span class="tag">Built from the samples</span>
   </div>
   <p class="music-blurb">
-    Looped phrases built out of the DIY instrument samples. Visit my <strong>Bandcamp</strong> page to listen and buy experimental music that I made with various instruments, devices and samples.
+    Looped phrases built out of the DIY instrument samples, all free under Creative Commons. Visit my <strong>Bandcamp</strong> page to listen and buy experimental music that I made with various instruments, devices and samples.
   </p>
 
   <div class="subcard">
@@ -2901,7 +2889,7 @@
     <span class="tag">Ambient · hardware jams</span>
   </div>
   <p class="music-blurb">
-    Long-form ambient + hardware jam tracks. Visit my <strong>Bandcamp</strong> page to listen and buy experimental music that I made with various instruments, devices and samples.
+    Live jam recordings, hybrid analog, digital and acoustic, and some poorly produced, chaotic music. Free to download under Creative Commons. Visit my <strong>Bandcamp</strong> page to listen and buy experimental music that I made with various instruments, devices and samples.
   </p>
 
   <div class="subcard">
@@ -2961,7 +2949,7 @@
   <div class="block">
   <div class="section-head">
     <h2>Photo</h2>
-    <span class="tag">Older</span>
+    <span class="tag">From ancient times</span>
   </div>
   <div class="photo-grid" id="photo-grid" data-photo-folder="assets/images/pht">
     <div class="photo-tile wide"><img src="assets/images/pht/pornoma_dokunma.webp" alt="Pornoma dokunma" loading="lazy"></div>
